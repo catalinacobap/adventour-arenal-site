@@ -588,15 +588,14 @@
           galleryModal.setAttribute("aria-hidden", "true");
           galleryModal.innerHTML =
             '<button class="media-modal__close" type="button" aria-label="Close gallery"></button>' +
-            '<div class="gallery-modal__rail gallery-modal__rail--left"></div>' +
+            '<div class="gallery-modal__rail"></div>' +
             '<img class="gallery-modal__main" alt="" />' +
-            '<div class="gallery-modal__rail gallery-modal__rail--right"></div>';
+            "";
           document.body.appendChild(galleryModal);
 
           var galleryMain = galleryModal.querySelector(".gallery-modal__main");
           var galleryClose = galleryModal.querySelector(".media-modal__close");
-          var leftRail = galleryModal.querySelector(".gallery-modal__rail--left");
-          var rightRail = galleryModal.querySelector(".gallery-modal__rail--right");
+          var galleryRail = galleryModal.querySelector(".gallery-modal__rail");
 
           function setGalleryImage(index) {
             var selected = galleryImages[index];
@@ -617,7 +616,7 @@
             thumb.addEventListener("click", function () {
               setGalleryImage(index);
             });
-            (index % 2 === 0 ? leftRail : rightRail).appendChild(thumb);
+            galleryRail.appendChild(thumb);
           });
 
           function closeGallery() {
