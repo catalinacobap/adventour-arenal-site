@@ -599,6 +599,10 @@ a:hover {
   cursor: pointer;
 }
 
+.video-block__play-fallback:hover {
+  background: rgba(20, 20, 20, 0.28);
+}
+
 .video-block__play-fallback::before {
   content: "";
   width: 86px;
